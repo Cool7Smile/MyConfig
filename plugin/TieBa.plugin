@@ -1,0 +1,17 @@
+#!name = 百度贴吧签到
+#!desc = 自动签到百度贴吧，并获取/更新 Cookie
+#!author = MartinsKing
+#!homepage = https://github.com/ClydeTime/Quantumult
+#!icon = https://raw.githubusercontent.com/HuiDoY/Icon/main/mini/Color/tieba.png
+#!type = normal
+#!tag = 签到, 贴吧
+
+[Script]
+# 贴吧签到（每天 9:00 执行）
+cron "0 9 * * *" script-path=https://raw.githubusercontent.com/ClydeTime/Quantumult/main/Script/Task/TieBa.js, tag=贴吧签到, timeout=300, enabled=true
+
+# 贴吧获取 Cookie（成功获取后可在 Loon 中手动关闭此条）
+http-request ^https?:\/\/tieba\.baidu\.com\/ script-path=https://raw.githubusercontent.com/ClydeTime/Quantumult/main/Script/Task/TieBa.js, tag=贴吧获取Cookie, requires-body=false, enabled=true
+
+[MITM]
+hostname = tieba.baidu.com
