@@ -12,9 +12,9 @@ CRONEXP=input,"10 3 * * *",tag=CRONEXP, desc=默认每天3点10分执行, 可自
 TIMEOUT=input,60,tag=脚本执行超时时间, 默认60秒, desc=TIMEOUT
 
 [Script]
-http-request ^https?:\/\/tiebac\.baidu\.com\/c\/u\/follow\/getFoldedMessageUserInfo script-path=https://gist.githubusercontent.com/blackmatrix7/cebabe7a385fc6a9ad32e2f7a35851dc/raw/1363d8720c92267d0a97fcd8eb98673760891fc9/tieba_min.js,tag=获取Cookie1, enable={CAPTURE_ENABLE1}, argument=[{QDREADER_DEBUG}]
-http-request ^https?:\/\/tiebac\.baidu\.com\/c\/s\/getClientConfig script-path=https://gist.githubusercontent.com/blackmatrix7/cebabe7a385fc6a9ad32e2f7a35851dc/raw/1363d8720c92267d0a97fcd8eb98673760891fc9/tieba_min.js,tag=获取Cookie2, enable={CAPTURE_ENABLE2}, argument=[{QDREADER_DEBUG}]
-cron {CRONEXP} script-path=https://gist.githubusercontent.com/blackmatrix7/cebabe7a385fc6a9ad32e2f7a35851dc/raw/1363d8720c92267d0a97fcd8eb98673760891fc9/tieba_min.js, timeout={TIMEOUT}, tag=每日签到, argument=[{QDREADER_DEBUG}]
+http-request ^https?:\/\/tiebac\.baidu\.com\/c\/u\/follow\/getFoldedMessageUserInfo script-path=https://gist.githubusercontent.com/blackmatrix7/cebabe7a385fc6a9ad32e2f7a35851dc/raw/1363d8720c92267d0a97fcd8eb98673760891fc9/tieba_min.js,tag=获取Cookie1, enable={CAPTURE_ENABLE1}
+http-request ^https?:\/\/tiebac\.baidu\.com\/c\/s\/getClientConfig script-path=https://gist.githubusercontent.com/blackmatrix7/cebabe7a385fc6a9ad32e2f7a35851dc/raw/1363d8720c92267d0a97fcd8eb98673760891fc9/tieba_min.js,tag=获取Cookie2, enable={CAPTURE_ENABLE2}
+cron {CRONEXP} script-path=https://gist.githubusercontent.com/blackmatrix7/cebabe7a385fc6a9ad32e2f7a35851dc/raw/1363d8720c92267d0a97fcd8eb98673760891fc9/tieba_min.js, timeout={TIMEOUT}, tag=每日签到
 
 [MITM]
 hostname = c.tieba.baidu.com, tiebac.baidu.com
