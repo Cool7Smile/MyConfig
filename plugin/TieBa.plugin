@@ -6,18 +6,13 @@
 #!icon= https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/tieba/tieba.png
 
 [Argument]
-CAPTURE_ENABLE1=switch,"true","false",tag=贴吧_获取Cookie1, desc=贴吧_获取Cookie1
-CAPTURE_ENABLE2=switch,"true","false",tag=贴吧_获取Cookie2, desc=贴吧_获取Cookie2
-CAPTURE_ENABLE3=switch,"true","false",tag=贴吧_获取Cookie3, desc=贴吧_获取Cookie3
+CAPTURE_ENABLE=switch,"true","false",tag=抓取Cookie, desc=是否开启抓取抓取Cookie
 CRONEXP=input,"10 3 * * *",tag=CRONEXP, desc=默认每天2点11分执行, 建议自行配置。
 QDREADER_DEBUG=switch,"false","true",tag=是否开启调试模式, desc=是否开启调试模式
 TIMEOUT=input,60,tag=脚本执行超时时间, 默认60秒, desc=TIMEOUT
 
 [Script]
-http-request ^https?:\/\/(c\.tieba\.baidu\.com|180\.97\.\d+\.\d+)\/c\/s\/login script-path=https://gist.githubusercontent.com/blackmatrix7/cebabe7a385fc6a9ad32e2f7a35851dc/raw/1363d8720c92267d0a97fcd8eb98673760891fc9/tieba_min.js,tag=贴吧_获取Cookie1, enable={CAPTURE_ENABLE1}, argument=[{QDREADER_DEBUG}]
-http-request ^https?:\/\/c\.tieba\.baidu\.com\/c\/s\/channelIconConfig script-path=https://gist.githubusercontent.com/blackmatrix7/cebabe7a385fc6a9ad32e2f7a35851dc/raw/1363d8720c92267d0a97fcd8eb98673760891fc9/tieba_min.js,tag=贴吧_获取Cookie2, enable={CAPTURE_ENABLE2}, argument=[{QDREADER_DEBUG}]
-http-request ^https?:\/\/tiebac\.baidu\.com\/c\/u\/follow\/getFoldedMessageUserInfo script-path=https://gist.githubusercontent.com/blackmatrix7/cebabe7a385fc6a9ad32e2f7a35851dc/raw/1363d8720c92267d0a97fcd8eb98673760891fc9/tieba_min.js,tag=贴吧_获取Cookie3, enable={CAPTURE_ENABLE3}, argument=[{QDREADER_DEBUG}]
-http-request ^https?:\/\/tiebac\.baidu\.com\/c\/s\/getClientConfig script-path=https://gist.githubusercontent.com/blackmatrix7/cebabe7a385fc6a9ad32e2f7a35851dc/raw/1363d8720c92267d0a97fcd8eb98673760891fc9/tieba_min.js,tag=贴吧_获取Cookie4
+http-request ^https?:\/\/(c\.tieba\.baidu\.com|180\.97\.\d+\.\d+)\/c\/s\/login script-path=https://gist.githubusercontent.com/blackmatrix7/cebabe7a385fc6a9ad32e2f7a35851dc/raw/1363d8720c92267d0a97fcd8eb98673760891fc9/tieba_min.js,tag=贴吧_获取Cookie1, enable={CAPTURE_ENABLE}, argument=[{QDREADER_DEBUG}]
 cron {CRONEXP} script-path=https://gist.githubusercontent.com/blackmatrix7/cebabe7a385fc6a9ad32e2f7a35851dc/raw/1363d8720c92267d0a97fcd8eb98673760891fc9/tieba_min.js, timeout={TIMEOUT}, tag=贴吧_每日签到, argument=[{QDREADER_DEBUG}]
 
 [MITM]
