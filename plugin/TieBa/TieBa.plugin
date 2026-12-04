@@ -15,8 +15,8 @@ SIGN_ENABLE2=switch,"true","false",tag=开启签到2, desc=是否开启签到脚
 
 [Script]
 http-request ^https?:\/\/tiebac\.baidu\.com\/c\/u\/follow\/getFoldedMessageUserInfo script-path=https://raw.githubusercontent.com/Cool7Smile/MyConfig/refs/heads/main/plugin/TieBa/tieba_min.js,tag=获取Cookie1, enable={CAPTURE_ENABLE1}
-http-request ^https?:\/\/tiebac\.baidu\.com\/c\/s\/getClientConfig script-path=https://raw.githubusercontent.com/Cool7Smile/MyConfig/refs/heads/main/plugin/TieBa/tieba_min.js,tag=获取Cookie2, enable={CAPTURE_ENABLE2}
 cron {CRONEXP} script-path=https://raw.githubusercontent.com/Cool7Smile/MyConfig/refs/heads/main/plugin/TieBa/tieba_min.js, timeout={TIMEOUT}, tag=每日签到1, enable={SIGN_ENABLE1}
+http-request ^https?:\/\/c\.tieba\.baidu\.com\/c\/u\/follow\/getFoldedMessageUserInfo script-path=https://raw.githubusercontent.com/Cool7Smile/MyConfig/refs/heads/main/plugin/TieBa/tieba_two.js,tag=获取Cookie2, enable={CAPTURE_ENABLE2}
 cron {CRONEXP} script-path=https://raw.githubusercontent.com/Cool7Smile/MyConfig/refs/heads/main/plugin/TieBa/tieba_two.js, timeout={TIMEOUT}, tag=每日签到2, enable={SIGN_ENABLE2}
 
 [MITM]
